@@ -47,7 +47,7 @@ MAC Address: ab:cd:ef:12:34:gh
 IPv4 Address: 192.168.x.x
 ```
 
-[Eero IP Reservation](https://github.com/notasausage/pi-hole-unbound-wireguard/raw/new-wiki/screenshots/eero-ip-reservation.png)
+[Eero IP Reservation](https://github.com/notasausage/pi-hole-unbound-wireguard/blob/new-wiki/screenshots/eero-ip-reservation.png)
 
 If you're using an Eero Pro wireless mesh network, you can setup an IPv4 reservation instead, which is rather straightforward. In the Eero app, go to `Settings -> Network Settings -> Reservations & port forwarding`. If you `Add a reservation`, you can find your Raspberry Pi in the list of devices on your network, tap on it, and choose a custom IP address. If you don't see your Raspberry Pi in the list of devices, you can add it manually using the MAC address found via the `ifconfig` command above.
 
