@@ -51,21 +51,22 @@ IPv4 Address: 192.168.x.x
 
 If you're using an Eero Pro wireless mesh network, you can setup an IPv4 reservation instead, which is rather straightforward. In the Eero app, go to `Settings -> Network Settings -> Reservations & port forwarding`. If you `Add a reservation`, you can find your Raspberry Pi in the list of devices on your network, tap on it, and choose a custom IP address. If you don't see your Raspberry Pi in the list of devices, you can add it manually using the MAC address found via the `ifconfig` command above.
 
-Once you've created a static IP address of your choosing (matching your router's existing subnet schema), save your changes and restart your router.
-
 ### Enabling SSH on the Raspberry Pi
 
-*Note: You can skip this step if you enabled SSH in Raspberry Pi Imager's advanced settings. Just restart your Pi with `sudo reboot` and continue with setup.*
+**Note**: You can skip this step if you enabled SSH in Raspberry Pi Imager's advanced settings. Just restart your Pi with `sudo reboot` and continue with setup by [verifying SSH is working correctly](#verify-you-can-ssh-into-the-raspberry-pi).
 
-Now we'll open the Raspberry Pi's Configuration Tool:
+Next, open the Raspberry Pi OS Configuration Tool:
 
 ```shell
 sudo raspi-config
 ```
 
 ![Raspberry Pi Software Configuration Tool](https://github.com/notasausage/pi-hole-unbound-wireguard/raw/new-wiki/screenshots/raspbian-configuration-tool.png)
+
 Under the **Interfacing Options** group, go to **SSH** and enable it.
+
 ![Raspberry Pi Software Configuration Tool](https://github.com/notasausage/pi-hole-unbound-wireguard/raw/new-wiki/screenshots/raspbian-enable-ssh.png)
+
 You should be prompted to restart your Raspberry Pi. If you aren't, exit the Configuration Tool and type:
 
 ```shell
@@ -78,13 +79,13 @@ sudo reboot
 
 Now that you've enabled SSH on the Raspberry Pi and given it a static IP address, you should be able to do all of the following setup from another device by connecting via SSH.
 
-On your system's console (I'm using the Terminal app for macOS) type:
+On your system's console (in my case, the Terminal app on macOS) type:
 
 ```shell
 ssh pi@192.168.x.x
 ```
 
-Where `pi` is the username on your Raspberry Pi and `192.168.x.x` is the static IP address you just set up. If your system supports [mDNS](https://en.wikipedia.org/wiki/Multicast_DNS) (Macs do by default), you should be able to use `raspberrypi.local` (or whatever hostname you chose in Raspberry Pi Imager's advanced settings) [in place of your IP address](https://www.raspberrypi.org/documentation/remote-access/ip-address.md):
+Where `pi` is the username you've chosen for your Raspberry Pi and `192.168.x.x` is the static IP address you just set up. If your system supports [mDNS](https://en.wikipedia.org/wiki/Multicast_DNS) (Macs do by default), you should be able to use `raspberrypi.local` (or whatever hostname you chose in Raspberry Pi Imager's advanced settings) [in place of your IP address](https://www.raspberrypi.org/documentation/remote-access/ip-address.md):
 
 ```shell
 ssh pi@raspberrypi.local
@@ -108,11 +109,22 @@ Enter your current password (`raspberry` is the default) and then type and retyp
 
 If you'd rather not stick with the default username of `pi`, changing your Raspbian username is unfortunately not as easy as you'd think, which is why it's recommended to choose a custom username/password combination using Raspberry Pi Imager. Since you're currently logged in as user `pi` and you can't change the username of the current user, you have to get creative with how you go about this. You could create a new user, logout of the `pi` user, login as the new user, and then as root you can change the username of `pi` and its home directory. But now you have a second user.
 
-You can also follow along with [these instructions on adding a temporary user and using it to change pi's username](https://askubuntu.com/a/34075), but I can't vouch for this method as I skipped it altogether.
+You can also follow along with [these instructions on adding a temporary user and using it to change pi's username](https://askubuntu.com/a/34075), but I can't vouch for this method and you're better off choosing a different username with Raspberry Pi Imager.
 
-## Optional: Additional Raspbian Configuration
+## Optional: Additional Raspberry Pi OS Configuration
 
-Here are some additional steps I prefer to take upon setting up my Raspberry Pi. First, open the Configuration Tool via your SSH session:
+There are some additional steps you may want to take upon setting up a Raspberry Pi. 
+
+![Raspberry Pi Localisation Options](https://github.com/notasausage/pi-hole-unbound-wireguard/raw/new-wiki/screenshots/set-country-before-use.png)
+
+On the console, the following message calls for some configuration:
+
+```shell
+Wi-Fi is currently blocked by rfkill.
+Use raspi-config to set the country before use.
+```
+
+To adjust locale and other settings, open the Configuration Tool via your SSH session:
 
 ```shell
 sudo raspi-config
@@ -120,13 +132,11 @@ sudo raspi-config
 
 ![Raspberry Pi Localisation Options](https://github.com/notasausage/pi-hole-unbound-wireguard/raw/new-wiki/screenshots/raspbian-localisation-options.png)
 
-- Under **Network Options**, change the **Hostname** to something other than `raspberrypi` (most of the devices on my network are [named after Transformers](https://tfwiki.net/wiki/The_Transformers_(toyline))).
-- Under **Localisation Options**, go to the **Change Locale** options and add `en-us.UTF-8` (or whatever your locale is) to your selected locales, then select it as the default locale (*do not* remove the default `en-gb.UTF-8` as it seems to cause issues)
-- Under **Localisation Options**, change the timezone to match yours
+Under `Localisation Options`, select the `Locale` option and add `en-us.UTF-8` (or whatever you're located) to your selected locales, then select it as the default locale (*do not* remove the default `en-gb.UTF-8` as it seems to cause issues). Then update your Raspberry Pi's timezone, also under **Localisation Options**. You can also change the **Hostname** to something other than `raspberrypi` under **Network Options** (if you haven't already with Raspberry Pi Imager).
 
-## Update Raspbian and Packages
+## Update Raspberry Pi OS and Packages
 
-Once you've got everything up and running, you'll want to [update all the Raspbian packages and upgrade any that need it](https://www.raspberrypi.org/documentation/raspbian/updating.md) using [APT (Advanced Packaging Tool)](https://wiki.debian.org/Apt) by running:
+Once you've got everything up and running, you'll want to [update all the Raspberry Pi OS packages and upgrade any that need it](https://www.raspberrypi.org/documentation/raspbian/updating.md) using [APT (Advanced Packaging Tool)](https://wiki.debian.org/Apt) by running:
 
 ```shell
 sudo apt update
@@ -138,7 +148,7 @@ to update packages and then:
 sudo apt-get upgrade -y
 ```
 
-to upgrade any packages you have installed to their latest versions. This may take a while, so you may want to go grab a coffee, beer, tea...
+to upgrade any packages you have installed to their latest versions. This may take a while, so you may want to go grab a coffee, beer, or whiskey.
 
 **Note**: If at any point during an `apt update` your package cache file is corrupted, remove your apt lists and refresh them using:
 
