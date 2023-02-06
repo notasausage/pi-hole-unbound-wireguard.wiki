@@ -1,10 +1,16 @@
-Throughout the process of setting things up, you may want to have a backup of your Raspberry Pi so you don’t have to start from scratch if you make a mistake like I have (several times). You may even want to clone your Raspberry Pi after each successful step so you can return to it if the next step goes wrong. For instance, I was sure to create a backup of my Raspberry Pi after initial setup, after I had Pi-hole working, after I added Unbound, and after I got WireGuard setup. That way if I made any changes that broke my setup, I could always revert the previous working installation.
+Throughout the process of setting things up, you may want to have a backup of your Raspberry Pi so you don’t have to start from scratch if something goes wrong (or you want to redo something altogether). It's also helpful to create a backup after each successful step so you can return to it whenever you need to. There are multiple ways to backup your Raspberry Pi's MicroSD card, including software and manually using a Mac or Raspberry Pi console (the latter of which this guide will not cover).
 
-### Backup the Raspberry Pi SD Card
+## Creating a Raspberry Pi Backup
 
-There are many ways to do this, but if you're on a Mac the aforementioned [ApplePi-Baker](https://www.tweaking4all.com/hardware/raspberry-pi/applepi-baker-v2/) app is fantastic and handles backing up your Raspberry Pi's SD card, not to mention restoring from several different formats as well.
-![ApplePi-Baker macOS App](screenshots/applepi-baker.png)
-At any point you want to backup your Raspberry Pi's configuration, first shut down the device with:
+The easiest way to backup and restore your Raspberry Pi when using a Mac is with the [ApplePi-Baker app](https://www.tweaking4all.com/hardware/raspberry-pi/applepi-baker-v2/). That said, the current version (2.2.3) would not run on macOS 12.6 (Monterey), so I had to install the beta (2.3.0) instead. Use this software at your own risk!
+
+### Using Apple-Pi Baker
+
+To backup your Raspberry Pi installation from your Mac, we'll need to pull the MicroSD card out and insert it into the Mac, then use Apple-Pi Baker to handle the rest.
+
+![ApplePi-Baker macOS App](https://github.com/notasausage/pi-hole-unbound-wireguard/blob/new-wiki/screenshots/applepi-baker.png)
+
+First, shut down your Raspberry Pi with the following command:
 
 ```shell
 sudo halt
@@ -16,7 +22,7 @@ or the more verbose:
 sudo shutdown -h now
 ```
 
-and then unplug your Raspberry Pi (or get a [Pi Switch](https://amzn.to/2s7axRP) to make life easier). Remove the SD card from the Raspberry Pi and insert it into a supported SD card reader (like the [Anker 2-in-1 card reader](https://amzn.to/2OaNBd1) I mentioned earlier), and connect to your Mac.
+and then unplug your Raspberry Pi. If you have a [Pi Switch](https://amzn.to/3XZBQaJ), you can turn off the Raspberry Pi without unplugging it. Remove the SD card from the Raspberry Pi and insert it into a supported SD card reader (like the [Anker 2-in-1 card reader](https://amzn.to/2OaNBd1) mentioned earlier), and connect to your Mac.
 
 When you open the ApplePi-Baker app, you should be able to select the SD card from the **Select a Disk** options (make sure you select the right disk), then choose the **Backup** option. In the file choose window, select **IMG** from the Format selections at the bottom of the window, and then give the backup file a name. This should take some time, be prepared to wait.
 
@@ -24,7 +30,7 @@ When you open the ApplePi-Baker app, you should be able to select the SD card fr
 
 **Note**: The IMG format allows ApplePi-Baker to shrink the Linux partition on backup and expand it on restore, saving you from having to backup the entire size of the SD card rather than just the actual contents.
 
-#### Using the macOS Terminal
+### Using the macOS Terminal
 
 Another way to backup your SD card on a Mac is to open Terminal and type:
 
@@ -42,25 +48,29 @@ where `/dev/rdisk2` is the path to your SD card’s disk (with an added `r`) and
 
 **Note**: If you see any input/output errors, try using Disk Utility instead.
 
-#### Using the macOS Disk Utility
+### Using the macOS Disk Utility
 
 Open the macOS Disk Utility application, and choose View > Show All Devices. Right click on the device name of the SD card (not the individual partition(s)!) and choose the **Image from ‘DEVICE NAME’** option. Give the file a name and choose a location to save it. Choose the DVD/CD master option for Format, and no Encryption. Disk Utility will create a .CDR file with your SD card’s files.
 
 **Note**: Both the Disk Utility and Terminal methods failed for me, both creating input/output errors. Maybe it was my SD card or my card reader, but then using ApplePi-Baker gave me no issues, so I didn't bother to investigate further.
 
-### Restoring a Raspberry Pi from Backup
+## Restoring a Raspberry Pi from Backup
 
-If you’ve made a backup of your Raspberry Pi’s SD card previously, you can restore it any time and overwrite your current configuration. Using the ApplePi-Baker app on macOS, this is a simple task.
+If you’ve made a backup of your Raspberry Pi’s SD card previously, you can restore it any time and overwrite your current configuration. It's always a good idea to make a new backup of your current setup before restoring from a previous backup.
 
-First, shut down your Raspberry Pi:
+### Using ApplePi-Baker
+
+Using the ApplePi-Baker app on macOS, restoring from a backup is a fairly simple task.
+
+Again, shut down your Raspberry Pi first:
 
 ```shell
 sudo halt
 ```
 
-and remove the SD card from your Raspberry Pi. Using a supported SD card reader, insert the SD card from your Raspberry Pi into your Mac. Launch the ApplePi-Baker app and select the correct SD card disk, then choose the **Restore** option. ApplePi-Baker will expand the backup file and overwrite the complete contents of your SD card with the backup file's contents, so make sure you really want to do this.
+and remove the MicroSD card from your Raspberry Pi. Using a supported MicroSD card reader, insert the card from your Raspberry Pi into your Mac. Launch the ApplePi-Baker app and select the correct MicroSD card disk, then choose the **Restore** option. ApplePi-Baker will expand the backup file and overwrite the complete contents of your card with the backup file's contents, so make sure you really want to do this.
 
-#### Using the macOS Terminal to Restore
+### Using the macOS Terminal to Restore
 
 You can also use the macOS Terminal application to this by typing:
 
@@ -68,18 +78,18 @@ You can also use the macOS Terminal application to this by typing:
 diskutil list
 ```
 
-to see a list of drives attached to your Mac. You'll need to unmount the SD card to proceed (your Mac can still see the files, but you won't see the mounted disk(s) anymore):
+to see a list of drives attached to your Mac. You'll need to unmount the MicroSD card to proceed (your Mac can still see the files, but you won't see the mounted disk(s) anymore):
 
 ```shell
 diskutil unmountDisk /dev/disk2
 ```
 
-where `/dev/disk2` is the path to your SD card’s disk. Restore the SD card from backup using:
+where `/dev/disk2` is the path to your MicroSD card’s disk. Restore the card from backup using:
 
 ```shell
 sudo dd if=~/RaspberryPiBackup.dmg of=/dev/disk2
 ```
 
-where `/dev/disk2` is the path to your SD card’s disk and `~/RaspberryPiBackup.dmg` is the path and filename on your Mac to save the Disk Image. This may take a while depending on the size of your SD card backup
+where `/dev/disk2` is the path to your MicroSD card’s disk and `~/RaspberryPiBackup.dmg` is the path and filename on your Mac to save the Disk Image. This may take a while depending on the size of your MicroSD card backup
 
-**Note**: If you backed up the SD card as a .CDR, you can rename it to .ISO and restore it to any SD card with the free [Etcher application](https://www.balena.io/etcher/) for macOS.
+**Note**: If you backed up the MicroSD card as a .CDR, you can rename it to .ISO and restore it to any card with the free [Etcher application](https://www.balena.io/etcher/) for macOS.
