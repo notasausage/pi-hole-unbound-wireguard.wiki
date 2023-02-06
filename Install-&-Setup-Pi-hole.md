@@ -42,9 +42,8 @@ If you want to install the Web Interface for Pi-hole (and `lighthttpd` to serve 
 
 Next you'll be prompted to log queries and what [privacy level](https://docs.pi-hole.net/ftldns/privacylevels/) you want for FTL (Faster Than Light). If this is your personal home network, you'll likely want to select `Show everything`.
 
----
-During setup, select **OK** for the first few screens, then select either `eth0` for ethernet (wired) or `wlan0` for wireless (wifi) on the **Choose An Interface** screen. Next, select any **Upstream DNS Provider** since we’ll be using our own Unbound server later. Choose any **Block Lists** you want to use, or leave them all checked by default. Choose both IPv4 and IPv6 on the **Select Protocols** screen. Use the current network settings on the next screen, assuming you gave your Raspberry Pi a static IP address earlier. Then decide if you want to install the Web Interface for Pi-hole (and `lighthttpd` to serve it), which you'll typically want to keep an eye on your traffic and blocked queries (and to make additional configuration changes) in a web browser.
----
+
+_During setup, select **OK** for the first few screens, then select either `eth0` for ethernet (wired) or `wlan0` for wireless (wifi) on the **Choose An Interface** screen. Next, select any **Upstream DNS Provider** since we’ll be using our own Unbound server later. Choose any **Block Lists** you want to use, or leave them all checked by default. Choose both IPv4 and IPv6 on the **Select Protocols** screen. Use the current network settings on the next screen, assuming you gave your Raspberry Pi a static IP address earlier. Then decide if you want to install the Web Interface for Pi-hole (and `lighthttpd` to serve it), which you'll typically want to keep an eye on your traffic and blocked queries (and to make additional configuration changes) in a web browser._
 
 ### Finish Setup
 
@@ -68,7 +67,27 @@ Go to the Admin page and enter the new password you set for the Web Interface, c
 
 ## Use Pi-hole as Your DNS Server
 
-To make sure Pi-hole is working, you can set a single device to use it as its DNS service or you can point your network’s router to it instead to force (almost) every device on your network to use Pi-hole as its DNS service. Most routers have a setting for Primary and Secondary DNS, and you'll want to point the Primary DNS Server to the static IP address of your Raspberry Pi (`192.168.x.x`) and the Secondary DNS Server to a 3rd party DNS service like Google (8.8.8.8) or Cloudflare (1.1.1.1) in case your Pi-hole server goes down for some reason and you don’t want to lose all connectivity to the outside world (like when you're fiddling around with your Raspberry Pi in the upcoming steps).
+Even though Pi-hole is running in the background of your Raspberry Pi, we haven't directed any network traffic to it yet, so it's not actually doing anything useful.
+
+### Testing the Pi-hole Server
+
+To make sure Pi-hole is working, you can set a single device to use it as its DNS service for testing purposes. A phone is probably the easiest option in case you need to adjust settings from your computer or tablet. On iOS, go to the Settings app and tap `Wi-fi`, then tap the info icon next to your network to adjust its settings.
+
+![iOS Wi-fi Settings](https://github.com/notasausage/pi-hole-unbound-wireguard/blob/new-wiki/screenshots/ios-wifi-settings.png)
+
+Scroll down to DNS and tap `Configure DNS`. Switch it from Automatic to Manual, then add your Raspberry Pi's static IP address.
+
+![Configure DNS on iOS](https://github.com/notasausage/pi-hole-unbound-wireguard/blob/new-wiki/screenshots/ios-configure-dns.png)
+
+Lastly, remove the previous IP address listed (likely your network router's IP, which is handling DNS resolution for you automatically) so that your Pi-hole installation handles all DNS traffic for this device.
+
+![Buzzfeed with No Ads](https://github.com/notasausage/pi-hole-unbound-wireguard/blob/new-wiki/screenshots/buzzfeed.png)
+
+Save your settings and then visit a website like Buzzfeed (or any other ad-ridden site) to see if any ads show up. You may see placeholder blocks on the page, but no ads should appear from this device.
+
+### Sending All Network Traffic to Pi-hole
+
+When you're ready, you can point your network’s router to Pi-hole to force (almost) every device on your network to use it as your DNS service. Most routers have a setting for Primary and Secondary DNS, and you'll want to point the Primary DNS Server to the static IP address of your Raspberry Pi (`192.168.x.x`) and the Secondary DNS Server to a 3rd party DNS service like Google (8.8.8.8) or Cloudflare (1.1.1.1) in case your Pi-hole server goes down for some reason and you don’t want to lose all connectivity to the outside world (like when you're fiddling around with your Raspberry Pi in the upcoming steps).
 
 Restart your router and watch as the Pi-hole Dashboard (now available on your internal network at <http://pi.hole/admin>) fills up with blocked queries!
 
