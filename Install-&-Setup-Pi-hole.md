@@ -73,15 +73,15 @@ Even though Pi-hole is running in the background of your Raspberry Pi, we haven'
 
 To make sure Pi-hole is working, you can set a single device to use it as its DNS service for testing purposes. A phone is probably the easiest option in case you need to adjust settings from your computer or tablet. On iOS, go to the Settings app and tap `Wi-fi`, then tap the info icon next to your network to adjust its settings.
 
-![iOS Wi-fi Settings](https://github.com/notasausage/pi-hole-unbound-wireguard/blob/new-wiki/screenshots/ios-wifi-settings.png)
+<img src="https://github.com/notasausage/pi-hole-unbound-wireguard/blob/new-wiki/screenshots/ios-wifi-settings.png" width="320" alt="iOS Wi-fi Settings">
 
 Scroll down to DNS and tap `Configure DNS`. Switch it from Automatic to Manual, then add your Raspberry Pi's static IP address.
 
-![Configure DNS on iOS](https://github.com/notasausage/pi-hole-unbound-wireguard/blob/new-wiki/screenshots/ios-configure-dns.png)
+<img src="https://github.com/notasausage/pi-hole-unbound-wireguard/blob/new-wiki/screenshots/ios-configure-dns.png" width="320" alt="Configure DNS on iOS">
 
 Lastly, remove the previous IP address listed (likely your network router's IP, which is handling DNS resolution for you automatically) so that your Pi-hole installation handles all DNS traffic for this device.
 
-![Buzzfeed with No Ads](https://github.com/notasausage/pi-hole-unbound-wireguard/blob/new-wiki/screenshots/buzzfeed.png)
+<img src="https://github.com/notasausage/pi-hole-unbound-wireguard/blob/new-wiki/screenshots/buzzfeed.png" width="320" alt="Buzzfeed">
 
 Save your settings and then visit a website like Buzzfeed (or any other ad-ridden site) to see if any ads show up. You may see placeholder blocks on the page, but no ads should appear from this device.
 
