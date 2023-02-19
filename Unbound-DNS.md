@@ -46,7 +46,7 @@ sudo nano /etc/unbound/unbound.conf.d/pi-hole.conf
 
 and remove the contents of the file (there is likely nothing there yet) before copying and pasting the contents of the [sample pi-hole.conf](pi-hole.conf) configuration file in this repository. When you're done, exit and save the file.
 
-![Unbound Configuration File](screenshots/unbound-conf.png)
+![Unbound Configuration File](https://github.com/notasausage/pi-hole-unbound-wireguard/blob/new-wiki/screenshots/unbound-conf.png)
 
 #### Configuration Details
 
@@ -159,7 +159,7 @@ dig cloudflare.com @127.0.0.1 -p 5353
 
 Which should return a status of NOERROR and an `ANSWER SECTION`:
 
-```
+```shell
 ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: XXXXX
 ;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
 ```
@@ -183,9 +183,9 @@ For more on DNSSEC and additional testing you can do, check out Cloudflare's [Tr
 
 Now that your Unbound recursive DNS resolver is running locally, we'll force Pi-hole to use it for DNS rather than an outside source like Google (8.8.8.8) or Cloudflare (1.1.1.1) and keep all of our network traffic contained. Any traffic on your network will be sent to Pi-hole, which in turn will use Unbound for DNS resolution before blocking the appropriate domains and returning data.
 
-First, open the Pi-hole Web Interface in a web browser on your local network: <http://pi.hole/admin>
+#### Update Pi-hole DNS Settings
 
-Then go to **Settings > DNS** and uncheck any third party Upstream DNS Servers you had selected during setup. To the Custom 1 (IPv4) Upstream DNS Servers input, add:
+Open the [Pi-hole Web Interface](http://pi.hole/admin) in a web browser while connected to your local network. Then go to **Settings > DNS** and uncheck any third party Upstream DNS Servers you had selected during setup. To the Custom 1 (IPv4) Upstream DNS Servers input, add:
 
 ```
 127.0.0.1#5353
@@ -193,11 +193,11 @@ Then go to **Settings > DNS** and uncheck any third party Upstream DNS Servers y
 
 Where `127.0.0.1` points the Pi-hole server (the Raspberry Pi) to itself on port `5353`. If you changed the port in your Unbound configuration file, use that port here instead.
 
-![Pi-hole DNS Settings](screenshots/pi-hole-dns-settings.png)
+![Pi-hole DNS Settings](https://github.com/notasausage/pi-hole-unbound-wireguard/blob/new-wiki/screenshots/pi-hole-dns-settings.png)
 
 Next, uncheck **Never forward non-FQDNs** and **Never forward reverse lookups for private IP ranges** and check **Use Conditional Forwarding** and enter your router’s IP address (typically something like `x.x.x.1` on your subnet), along with the Domain Name (this can be set on your router, usually under the DHCP settings, to something like `home`).
 
-![Pi-hole Advanced DNS Settings](screenshots/pi-hole-conditional-forwarding.png)
+![Pi-hole Advanced DNS Settings](https://github.com/notasausage/pi-hole-unbound-wireguard/blob/new-wiki/screenshots/pi-hole-conditional-forwarding.png)
 
 Lastly, *do not* check **Use DNSSEC** as Pi-hole is going to be using your Unbound DNS, which already enables DNSSEC (Domain Name System Security Extensions).
 
