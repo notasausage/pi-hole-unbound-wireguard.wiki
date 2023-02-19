@@ -149,29 +149,35 @@ pi-hole.net.		3600	IN	A	X.XX.XXX.XX
 
 #### Testing DNSSEC Validation
 
-To make sure our DNS server is secure, run the following command with `dig`:
+To make sure the Unbound DNS server is secure, use the `dig` command to verify DNSSEC records. Cloudflare has a set of tools for doing just that, including the [brokendnssec.net](https://brokendnssec.net) domain.
+
+To check a domain with DNSSEC enabled (Cloudflare in this case), run the following command with `dig`:
 
 ```shell
-dig sigfail.verteiltesysteme.net @127.0.0.1 -p 5353
-```
-
-Which should return a status of SERVFAIL and no `ANSWER SECTION`:
-
-```shell
-;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: xxxxx
-```
-
-And then run this command:
-
-```shell
-dig sigok.verteiltesysteme.net @127.0.0.1 -p 5353
+dig cloudflare.com @127.0.0.1 -p 5353
 ```
 
 Which should return a status of NOERROR and an `ANSWER SECTION`:
 
 ```
-;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: xxxx
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: XXXXX
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
 ```
+
+But if we run `dig` with a domain that doesn't have DNSSEC enabled (another Cloudflare domain for testing purposes):
+
+```shell
+dig brokendnssec.net @127.0.0.1 -p 5353
+```
+
+This should return a status of SERVFAIL and no `ANSWER SECTION`:
+
+```shell
+;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: XXXXX
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+```
+
+For more on DNSSEC and additional testing you can do, check out Cloudflare's [Troubleshooting DNSSEC](https://support.cloudflare.com/hc/en-us/articles/360021111972-Troubleshooting-DNSSEC) information.
 
 ### Allow Pi-hole to Use Unbound DNS
 
