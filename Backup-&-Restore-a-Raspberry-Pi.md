@@ -1,5 +1,7 @@
 Throughout the process of setting things up, you may want to have a backup of your Raspberry Pi so you don’t have to start from scratch if something goes wrong (or you want to redo something altogether). It's also helpful to create a backup after each successful step so you can return to it whenever you need to. There are multiple ways to backup your Raspberry Pi's MicroSD card, including software and manually using a Mac or Raspberry Pi console (the latter of which this guide will not cover).
 
+**Note**: Creating an image of your Raspberry Pi's MicroSD card, regardless of the method, will require that amount of disk space on your Mac. That means if you're using a 64GB MicroSD card for your Pi, you'll need at least 64GB of free space on your Mac's hard drive to create a backup. You may want to stick with a smaller MicroSD card for this reason. The only workaround, which I haven't tested, is using the macOS Disk Utility to create a backup image from just the boot partition, which is reasonably small. That said, I have yet to try and restore from this type of image.
+
 ## Creating a Raspberry Pi Backup
 
 The easiest way to backup and restore your Raspberry Pi when using a Mac is with the [ApplePi-Baker app](https://www.tweaking4all.com/hardware/raspberry-pi/applepi-baker-v2/). That said, the current version (2.2.3) would not run on macOS 12.6 (Monterey), so I had to install the beta (2.3.0) instead. Use this software at your own risk!
@@ -46,7 +48,7 @@ Creating the backup image will take some time (25 minutes or so is normal), be p
 
 ### Using the macOS Terminal
 
-Another way to backup your MicroSD card on a Mac is using the command line. I haven't tested this method in a while, so use at your own risk!
+Another way to backup your MicroSD card on a Mac is using the command line. Be careful using any commands that modify your disk images, as you could irreparably damage your computer's file system.
 
 From the macOS Terminal app, type:
 
@@ -54,13 +56,26 @@ From the macOS Terminal app, type:
 diskutil list
 ```
 
-to see a list of drives attached to your Mac. To create a Disk Image of the SD card:
+to see a list of drives attached to your Mac. It should be relatively clear which one is the MicroSD card.
+
+![Terminal diskutil Command](https://github.com/notasausage/pi-hole-unbound-wireguard/blob/new-wiki/screenshots/terminal-diskutil-list.png)
+
+To create a Disk Image of the MicroSD card:
 
 ```shell
-sudo dd if=/dev/rdisk2 of=~/RaspberryPiBackup.dmg
+sudo dd if=/dev/disk2 of=/Users/patrick/Desktop/RaspberryPiBackup.dmg
 ```
 
-where `/dev/rdisk2` is the path to your SD card’s disk (with an added `r`) and `~/RaspberryPiBackup.dmg` is the path and filename on your Mac to save the Disk Image. Enter your Mac user’s password when prompted. This may take a while depending on the size of your SD card and what you have installed on it.
+where `/dev/disk2` is the path to your MicroSD card’s disk and `/Users/patrick/Desktop/RaspberryPiBackup.dmg` is the path and filename on your Mac to save the Disk Image. Enter your Mac user’s password when prompted. This may take a while depending on the size of your SD card and what you have installed on it.
+
+While you wait, you can use `Control + T` to see the current progress:
+
+```shell
+load: 3.28  cmd: dd 66405 uninterruptible 0.22u 3.51s
+997633+0 records in
+997633+0 records out
+510788096 bytes transferred in 22.436327 secs (22766119 bytes/sec)
+```
 
 **Note**: If you see any input/output errors, try using Disk Utility instead.
 
@@ -68,7 +83,7 @@ where `/dev/rdisk2` is the path to your SD card’s disk (with an added `r`) and
 
 Open the macOS Disk Utility application, and choose View > Show All Devices. Right click on the device name of the SD card (not the individual partition(s)!) and choose the **Image from ‘DEVICE NAME’** option. Give the file a name and choose a location to save it. Choose the DVD/CD master option for Format, and no Encryption. Disk Utility will create a .CDR file with your SD card’s files.
 
-**Note**: Both the Disk Utility and Terminal methods failed for me, both creating input/output errors. Maybe it was my SD card or my card reader, but then using ApplePi-Baker gave me no issues, so I didn't bother to investigate further.
+![macOS Disk Utility](https://github.com/notasausage/pi-hole-unbound-wireguard/blob/new-wiki/screenshots/macos-disk-utility.png)
 
 ## Restoring a Raspberry Pi from Backup
 
