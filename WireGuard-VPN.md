@@ -445,9 +445,11 @@ Private IP Address: 192.168.x.x
 Private UDP Ports: 51820
 ```
 
-Where `192.168.x.x` is the internal static IP address of the Raspberry Pi running WireGuard, and `51820` is whatever you set the `ListenPort` to in your `/etc/wireguard/wg0.conf` file. Each router has different settings available, but the above is from my Apple Time Capsule's AirPort Utility in macOS.
+Where `192.168.x.x` is the internal static IP address of the Raspberry Pi running WireGuard, and `51820` is whatever you set the `ListenPort` to in your `/etc/wireguard/wg0.conf` file. Each router has different settings available, but in the Eero settings it looks like this for my Raspberry Pi's static IP:
 
-**Note**: I'm passing just UDP traffic on this port, as WireGuard uses UDP and not TCP.
+![Eero Port Forwarding](https://github.com/notasausage/pi-hole-unbound-wireguard/blob/new-wiki/screenshots/eero-port-forwarding.png)
+
+**Note**: We're passing only UDP traffic on this port, as WireGuard uses UDP and not TCP.
 
 Once you've added this port forwarding on your network's router, restart the device and now you should be able to connect to your WireGuard VPN from outside your network and enjoy the benefits of network-level ad-blocking from anywhere, at any time!
 
