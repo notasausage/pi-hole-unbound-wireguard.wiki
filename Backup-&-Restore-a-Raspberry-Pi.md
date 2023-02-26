@@ -30,10 +30,11 @@ When you open the ApplePi-Baker app, you should be able to select the SD card fr
 
 ![ApplePi-Baker Disk Access Failed](https://github.com/notasausage/pi-hole-unbound-wireguard/blob/new-wiki/screenshots/applepi-baker-disk-access-failed.png)
 
-The IMG format allows ApplePi-Baker to shrink the Linux partition on backup and expand it on restore, saving you from having to backup the entire size of the SD card rather than just the actual contents. Make sure the **Enable Linux Partition Resize** option is selected (it's the box icon with arrows at all 4 corners, second from the left) before clicking the Backup option above.
+The IMG format allows ApplePi-Baker to shrink the Linux partition on backup and expand it on restore, saving you from having to backup the entire size of the SD card rather than just the actual contents. You can also use the **Enable Linux Partition Resize** option (it's the box icon with arrows at all 4 corners, second from the left) before clicking the Backup option above.
 
 ![ApplePi-Baker Partition Resize](https://github.com/notasausage/pi-hole-unbound-wireguard/blob/new-wiki/screenshots/applepi-baker-partition-resize.png)
 
+**Note**: The IMG file format is a raw copy of every single byte of the source disk. This means that if your MicroSD card is 32GB, even though you may be using just 1 byte of data, your backup file will still be 32GB. With the **Enable Linux Partition Resize** option selected, you'll need 2 to 3 times the disk space of your MicroSD card to make room for the expanding and shrinking of the partition. This may limit your ability to use ApplePi-Baker for backups...
 
 In the file choose window, select **IMG** from the Format selections at the bottom of the window, and then give the backup file a name.
 
