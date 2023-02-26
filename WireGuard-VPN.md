@@ -279,31 +279,39 @@ There are plenty of DDNS services out there, but I’m using [Afraid.org’s Fre
 
 First, create a Free DNS account at <https://freedns.afraid.org/>.
 
-After account creation, verify your account using the link you’ll receive in your email. Then go to **Add Subdomain** and enter a **Subdomain** (a username, your name, company name, etc.) and choose a **Domain** (there are many to choose from besides what’s listed, follow the instructions to find the rest). Leave **Type** set to an A record, **TTL** is set to 3600 for free accounts, and **Wildcard** functionality is only for paid accounts.
+After account creation, verify your account using the link you’ll receive in your email. Then go to the **Subdomains** page, click **Add a subdomain**. Enter a **Subdomain** (a username, your name, company name, etc.) and choose a **Domain** (there are many to choose from besides what’s listed, follow the instructions to find the rest). Leave **Type** set to an A record, **TTL** is set to 3600 for free accounts, and **Wildcard** functionality is only for paid accounts.
 
-![Free DNS Add Subdomain](screenshots/freedns-add-subdomain.png)
+![Free DNS Add Subdomain](https://github.com/notasausage/pi-hole-unbound-wireguard/blob/new-wiki/screenshots/freedns-add-subdomain.png)
 
 Your public IP address should be automatically filled in, but you can visit [IP Leak](https://www.ipleak.com/) in a browser to get your public IP address if you need to.
 
-Enter the CAPTCHA text and hit **Save** to continue. You should now have a shiny new subdomain pointing to your network’s public IP address! But what if your public IP address changes at some point?
+Enter the CAPTCHA text and hit **Save** to continue. You should now have a shiny new subdomain pointing to your network’s public IP address!
 
 #### Automatically Update Your Public IP Address
 
 Having a domain name pointed to your public IP address is useless if that IP address changes in the future, which is why DDNS services exist in the first place. We'll need to update our Free DNS record if our network's public IP address changes, which is fairly simple to do.
 
-While logged in at [Free DNS](https://freedns.afraid.org/), go to the **Dynamic DNS** page and look for your new subdomain record. Right click the **Direct URL** link associated with your subdomain record and choose **Copy Link**. We'll use this to update your subdomain record directly from the Raspberry Pi.
+While logged in at [Free DNS](https://freedns.afraid.org/), go to the **Dynamic DNS** page and look for your new subdomain record. If you're using version 2 of the Dynamic Update Interface, you'll need to enable Dynamic DNS for your new subdomain first.
 
-![Free DNS Domain Record](screenshots/freedns-dynamic-dns.png)
+![Enable Dynamic DNS](https://github.com/notasausage/pi-hole-unbound-wireguard/blob/new-wiki/screenshots/freedns-enable-dynamic-dns.png)
 
-On the Raspberry Pi, create a cronjob that runs every 5 minutes (replacing the XXXXX with the unique identifier in your Direct URL):
+Once enabled, copy the `sync.afraid.org` URL associated with your subdomain record. We'll use this to update your subdomain record directly from the Raspberry Pi.
+
+![Free DNS Domain Record](https://github.com/notasausage/pi-hole-unbound-wireguard/blob/new-wiki/screenshots/freedns-dynamic-dns.png)
+
+On the Raspberry Pi, create a cronjob with:
 
 ```shell
-crontab -l | { cat; echo "*/5 * * * * curl https://freedns.afraid.org/dynamic/update.php?XXXXX”; } | crontab -
+crontab -e
 ```
 
-You’ll see `no crontab for ...` on the console, you can safely ignore that. You can change the timing from 5 minutes to 20 minutes (or whatever you'd like) by adjusting the `*/5 * * * *` part to `*/20 * * * *`.
+and choose an editor (nano is usually the default). In this default crontab file, add the following to a new line:
 
-**Note:** If the above command doesn't work, you can manually edit your crontab with `crontab -e` and choose an editor (nano is usually the default) and then copy and paste the `*/5 * * * * curl https://freedns.afraid.org/dynamic/update.php?XXXXX` cron job into the file, saving it and exiting before continuing.
+```shell
+*/15 * * * * curl http://sync.afraid.org/u/XXXXXXXXX/
+```
+
+Replacing the XXXXXXXXX with the unique identifier in your custom URL. You can change the timing from 15 minutes to 5 minutes (or whatever you'd like) by adjusting the `*/15 * * * *` part to `*/5 * * * *`. Then save the crontab file and exit nano.
 
 Verify that you’ve added the cronjob correctly with:
 
@@ -324,10 +332,10 @@ Now your DDNS subdomain will always point to the correct public IP address of yo
 Go back to your WireGuard client configuration file and use your new DDNS subdomain with the `ListenPort` you set earlier and never worry about your public IP address changing! In the `/etc/wireguard/peer1.conf` file, edit the `Endpoint`:
 
 ```
-Endpoint = username.us.to:51820
+Endpoint = subdomain.us.to:51820
 ```
 
-using the subdomain you chose on [Free DNS](https://freedns.afraid.org/) and the `ListenPort` you set in your `/etc/wireguard/wg0.conf` file.
+using the subdomain/domain you chose on [Free DNS](https://freedns.afraid.org/) and the `ListenPort` you set in your `/etc/wireguard/wg0.conf` file.
 
 ### Setting Up Your Phone to Use the VPN
 
