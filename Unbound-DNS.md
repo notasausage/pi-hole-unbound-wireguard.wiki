@@ -214,3 +214,25 @@ Then check **Use Conditional Forwarding** and adjust the following settings:
 ![DNSSEC Test](https://github.com/notasausage/pi-hole-unbound-wireguard/blob/new-wiki/screenshots/dnssec-thumbs-up.png)
 
 To ensure that Unbound is configured correctly, visit this [DNSSEC Tools test](https://dnssec-tools.org/test/) in a web browser using a device that's currently within your network and using your Raspberry Pi as a DNS server. If you see a thumbs up image, Unbound is validating DNSSEC signatures properly.
+
+### If Unbound DNS Doesn't Start on Reboot
+
+If your Raspberry Pi setup includes WireGuard VPN functionality, the Unbound service may not start properly when you reboot your Pi. Likely this is due to WireGuard not completing its setup on restart before Unbound tries to finish its own. In order to force Unbound to wait for WireGuard, edit the `unbound.service` file:
+
+```shell
+sudo nano /etc/systemd/system/multi-user.target.wants/unbound.service
+```
+
+And modify the `After=network.target` line to read:
+
+```shell
+After=network.target wg-quick@wg0.service
+```
+
+Save the file and exit nano. Reboot your Raspberry Pi with `sudo reboot` and check to make sure Unbound is running once it's back online:
+
+```shell
+dig pi-hole.net @127.0.0.1 -p 5353
+```
+
+**Note**: You can always manually start the Unbound DNS service with `sudo service unbound start`.
