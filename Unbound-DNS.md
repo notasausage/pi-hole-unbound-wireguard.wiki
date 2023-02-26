@@ -185,7 +185,7 @@ Now that your Unbound recursive DNS resolver is running locally, we'll force Pi-
 
 #### Update Pi-hole DNS Settings
 
-Open the [Pi-hole Web Interface](http://pi.hole/admin) in a web browser while connected to your local network. Then go to **Settings > DNS** and uncheck any third party Upstream DNS Servers you had selected during setup. To the Custom 1 (IPv4) Upstream DNS Servers input, add:
+Open the [Pi-hole Web Interface](http://pi.hole/admin) in a web browser while connected to your local network. Then go to **Settings > DNS** and uncheck any third party Upstream DNS Servers you had selected during setup. Then check the Custom 1 (IPv4) box and then add the following custom DNS Server IP and port to the text input below it:
 
 ```
 127.0.0.1#5353
@@ -195,14 +195,22 @@ Where `127.0.0.1` points the Pi-hole server (the Raspberry Pi) to itself on port
 
 ![Pi-hole DNS Settings](https://github.com/notasausage/pi-hole-unbound-wireguard/blob/new-wiki/screenshots/pi-hole-dns-settings.png)
 
-Next, uncheck **Never forward non-FQDNs** and **Never forward reverse lookups for private IP ranges** and check **Use Conditional Forwarding** and enter your router’s IP address (typically something like `x.x.x.1` on your subnet), along with the Domain Name (this can be set on your router, usually under the DHCP settings, to something like `home`).
+Next, uncheck the **Never forward non-FQDN A and AAAA queries** and **Never forward reverse lookups for private IP ranges** options, as they may interfere with accessing local hostnames since Pi-hole is not going to be used as our DHCP server. *Do not* check **Use DNSSEC** as Pi-hole will be using your Unbound DNS server, which already enables DNSSEC (Domain Name System Security Extensions).
 
-![Pi-hole Advanced DNS Settings](https://github.com/notasausage/pi-hole-unbound-wireguard/blob/new-wiki/screenshots/pi-hole-conditional-forwarding.png)
+![Pi-hole Advanced DNS Settings](https://github.com/notasausage/pi-hole-unbound-wireguard/blob/new-wiki/screenshots/pi-hole-advanced-dns-settings.png)
 
-Lastly, *do not* check **Use DNSSEC** as Pi-hole is going to be using your Unbound DNS, which already enables DNSSEC (Domain Name System Security Extensions).
+Then check **Use Conditional Forwarding** and adjust the following settings:
+
+- For `Local network in CIDR notation`, follow the [Classless Inter-Domain Routing](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) method by specifying the IP addresses available on your network, which in this case is likely `xxx.xxx.xxx.1` through `xxx.xxx.xxx.255`. The notation in this case should be `192.168.1.0/24` if your router's IP is `192.168.1.1`
+- Enter your router’s IP address in (typically something like `x.x.x.1` on your subnet) in the `IP address of your DHCP server (router)` text input
+- Optionally add your local domain name (this can sometimes be set on your router, usually under the DHCP settings, to something like `home`)
+
+![Pi-hole Conditional Forwarding](https://github.com/notasausage/pi-hole-unbound-wireguard/blob/new-wiki/screenshots/pi-hole-conditional-forwarding.png)
 
 **When you're done, don't forget to save your settings.**
 
 ### Verify DNSSEC Signatures
 
-To ensure that Unbound is configured correctly, visit this [DNSSEC Resolver Test](https://dnssec.vs.uni-due.de/) in a web browser using a device that's currently within your network and using your Raspberry Pi as a DNS server. Use the **Start test** button and this website will let you know whether or not Unbound is validating DNSSEC signatures.
+![DNSSEC Test](https://github.com/notasausage/pi-hole-unbound-wireguard/blob/new-wiki/screenshots/dnssec-thumbs-up.png)
+
+To ensure that Unbound is configured correctly, visit this [DNSSEC Tools test](https://dnssec-tools.org/test/) in a web browser using a device that's currently within your network and using your Raspberry Pi as a DNS server. If you see a thumbs up image, Unbound is validating DNSSEC signatures properly.
