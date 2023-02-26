@@ -24,15 +24,30 @@ sudo shutdown -h now
 
 and then unplug your Raspberry Pi. If you have a [Pi Switch](https://amzn.to/3XZBQaJ), you can turn off the Raspberry Pi without unplugging it. Remove the SD card from the Raspberry Pi and insert it into a supported SD card reader (like the [Anker 2-in-1 card reader](https://amzn.to/2OaNBd1) mentioned earlier), and connect to your Mac.
 
-When you open the ApplePi-Baker app, you should be able to select the SD card from the **Select a Disk** options (make sure you select the right disk), then choose the **Backup** option. In the file choose window, select **IMG** from the Format selections at the bottom of the window, and then give the backup file a name. This should take some time, be prepared to wait.
+When you open the ApplePi-Baker app, you should be able to select the SD card from the **Select a Disk** options (make sure you select your MicroSD card), then choose the **Backup** option.
 
-![ApplePi-Baker Backup Process](screenshots/applepi-baker-backup-process.png)
+**Note**: If ApplePi-Baker's console shows `Disk Access Failed`, you'll need to change your Security & Privacy settings in macOS System Preferences. Check the box, quit and restart ApplePi-Baker, and everything should work as expected.
 
-**Note**: The IMG format allows ApplePi-Baker to shrink the Linux partition on backup and expand it on restore, saving you from having to backup the entire size of the SD card rather than just the actual contents.
+![ApplePi-Baker Disk Access Failed](https://github.com/notasausage/pi-hole-unbound-wireguard/blob/new-wiki/screenshots/applepi-baker-disk-access-failed.png)
+
+The IMG format allows ApplePi-Baker to shrink the Linux partition on backup and expand it on restore, saving you from having to backup the entire size of the SD card rather than just the actual contents. Make sure the **Enable Linux Partition Resize** option is selected (it's the box icon with arrows at all 4 corners, second from the left) before clicking the Backup option above.
+
+![ApplePi-Baker Partition Resize](https://github.com/notasausage/pi-hole-unbound-wireguard/blob/new-wiki/screenshots/applepi-baker-partition-resize.png)
+
+
+In the file choose window, select **IMG** from the Format selections at the bottom of the window, and then give the backup file a name.
+
+![ApplePi-Baker Backup Image](https://github.com/notasausage/pi-hole-unbound-wireguard/blob/new-wiki/screenshots/applepi-baker-backup-img.png)
+
+Creating the backup image will take some time (25 minutes or so is normal), be prepared to wait.
+
+![ApplePi-Baker Backup Process](https://github.com/notasausage/pi-hole-unbound-wireguard/blob/new-wiki/screenshots/applepi-baker-backup-process.png)
 
 ### Using the macOS Terminal
 
-Another way to backup your SD card on a Mac is to open Terminal and type:
+Another way to backup your MicroSD card on a Mac is using the command line. I haven't tested this method in a while, so use at your own risk!
+
+From the macOS Terminal app, type:
 
 ```shell
 diskutil list
