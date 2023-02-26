@@ -54,9 +54,15 @@ You can access the Homebridge UI via:
 Thanks for installing Homebridge!
 ```
 
+**Note** To get the IP address of your Homebridge server later, use the command `hostname -I`
+
 Visiting the URL will prompt you to complete setup by creating a username and password.
 
 ![Welcome to Homebridge](https://github.com/notasausage/pi-hole-unbound-wireguard/raw/new-wiki/screenshots/homebridge-welcome.png)
+
+After which you'll be taken to the Homebridge dashboard view, where you can see the status of your setup, install plugins, and configure Homebridge further.
+
+**Note**: If the Homebridge console shows an `Failed to check registry.npmjs.org for updates` error due to a timeout, it's possible that your Unbound DNS service isn't running. Check that wiki page for more information.
 
 ## Updating Homebridge
 
