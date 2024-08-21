@@ -1,8 +1,10 @@
-With a fresh OS ready to go on the MicroSD card, insert it into the Raspberry Pi and hook up the keyboard (and network cable if you're setting it up wired instead of wireless) before plugging in the power cable, which will immediately start booting the tiny computer for the first time.
-
 # Initial Setup of Raspberry Pi OS Lite
 
-To login to your freshly baked Raspberry Pi, use the default username/password pair of `pi` and `raspberry` (or the username/password combination you set in Raspberry Pi Imager's advanced settings). Steps to to change your password (and optionally, your username) will be covered later.
+Once you've completed the Raspberry Pi OS Installation and inserted the microSD card into the Raspberry Pi, hook up the keyboard (and network cable if you're setting it up wired instead of wireless) before plugging in the power cable, which will immediately start booting the tiny computer for the first time.
+
+**Note**: If you setup a hostname and enabled SSH in the OS Customisations during installation, you can skip the use of a keyboard, mouse, or monitor and simply SSH into your Raspberry Pi from another computer to continue.
+
+To login to your freshly baked Raspberry Pi, use the default username/password pair of `pi` and `raspberry` (or the username/password combination you set in Raspberry Pi Imager's OS Customisations). Steps to to change your password (and optionally, your username) will be covered later, but it's best to take care of that during the OS installation.
 
 ## Configuring SSH
 
@@ -97,7 +99,7 @@ Then type the default password of `raspberry` (or your custom password) to login
 
 ##### Change Your Password
 
-Using default passwords is obviously not a great idea, so if you haven't set a different username and/or password in Raspberry Pi Imager's advanced settings ahead of time, your first task after you SSH into your newly setup Raspberry Pi should be to change the password using:
+Using default passwords is obviously not a great idea, so if you haven't set a different username and/or password in the OS Customisation step ahead of time, your first task after you SSH into your newly setup Raspberry Pi should be to change the password using:
 
 ```shell
 passwd
