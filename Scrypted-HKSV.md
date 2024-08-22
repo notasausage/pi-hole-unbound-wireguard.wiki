@@ -65,10 +65,32 @@ docker compose up -d
 
 ## Completing Setup Using the Web Interface
 
-Once setup is complete, visit the Scrypted web interface to create a user account at https://192.168.1.4:10443 (where the IP address is that of the Raspberry Pi on your network). Ignore the security warning since an SSL certificate is not installed.
+Once setup is complete, visit the Scrypted web interface to create a user account at https://192.168.x.x:10443 (where the IP address is that of the Raspberry Pi on your network). The browser will give a warning due to the invalid SSL certificate:
 
-![Scrypted User Account](https://github.com/notasausage/pi-hole-unbound-wireguard/raw/new-wiki/screenshots/scrypted-create-user.png)
+<img width="1024" alt="Scrypted Website Not Private" src="https://github.com/user-attachments/assets/5ad0d356-8ed4-4bd3-b940-38f1c30bcadd">
 
-Continue to the Scrypted Management Console to install plugins, create automations, and more.
+Show details and proceed to the website (different in each browser):
 
-![Scrypted Setup Complete](https://github.com/notasausage/pi-hole-unbound-wireguard/raw/new-wiki/screenshots/scrypted-management-console.png)
+<img width="1024" alt="Scrypted Website Continue Anyway" src="https://github.com/user-attachments/assets/faf84768-2b8c-47c6-8fc9-3c64219becd2">
+
+Once the Scrypted Management Console loads, you'll be presented with a form to create your user account:
+
+<img width="800" alt="Scrypted Create User Account" src="https://github.com/user-attachments/assets/a1e53b72-e56b-40c2-854b-f314f89cbd6c">
+
+Now you can use the Scrypted Management Console to install plugins, create automations, and more.
+
+<img width="1024" alt="Scrypted Management Console" src="https://github.com/user-attachments/assets/ce7f11ab-9c9b-4ed9-b9b2-8fa021b84e64">
+
+**Note**: To run the Scrypted Management Console over SSL, see the official documentation on adding a [Custom SSL Certificate](https://github.com/koush/scrypted/wiki/Custom-SSL-Certificate).
+
+## Adding Devices
+
+Scrypted allows for multiple devices to be added to your home through both **Plugins** and **Platforms**. Plugins include those for Ring cameras and doorbells, Amcrest cameras, and more. Platform Plugins bridge compatible devices in Scrypted to other platforms such as HomeKit, Google Home, and Alexa.
+
+### Add Camera to Scrypted
+
+Details coming soon...
+
+### Setup HomeKit Support
+
+Details coming soon...
