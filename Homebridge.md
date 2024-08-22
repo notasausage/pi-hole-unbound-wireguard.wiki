@@ -4,7 +4,7 @@ Homebridge is useful for adding devices to your HomeKit network and controlling 
 
 ## Install Homebridge
 
-The installation process is fairly simple.
+The installation process for Homebridge is extremely simple. See the official documentation on how to [Install Homebridge on Raspbian](https://github.com/homebridge/homebridge/wiki/Install-Homebridge-on-Raspbian) for more information.
 
 ### Add Homebridge Repository
 
@@ -66,9 +66,11 @@ After which you'll be taken to the Homebridge dashboard view, where you can see 
 
 ## Updating Homebridge
 
-You can update Homebridge and the bundled Node.js runtime by installing the latest version of the Homebridge package using `apt`.
+You can update Homebridge and the bundled Node.js runtime by installing the latest version of the Homebridge package using `apt`. That said, Homebridge can easily be updated directly in the web dashboard with a few clicks.
 
-To uppdate repositories:
+<img width="600" alt="Homebridge Update" src="https://github.com/user-attachments/assets/14bbf814-fdad-426f-b281-64da93e03941">
+
+For handling Homebridge updates on the console, first update repositories:
 
 ```shell
 sudo apt-get update
@@ -86,7 +88,7 @@ You can also update the bundled Node.js runtime independently by running:
 sudo hb-service update-node 
 ```
 
-**Note**: Don't use `sudo` if you are running this command from the Homebridge UI Terminal
+**Note**: Don't use `sudo` if you are running the above command from the Homebridge UI Terminal!
 
 ## Uninstalling Homebridge
 
