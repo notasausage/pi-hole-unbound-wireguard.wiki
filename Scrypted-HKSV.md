@@ -6,11 +6,23 @@ If your Raspberry Pi is also running Homebridge, it's important to install Scryp
 
 ### Run the Docker Compose Script
 
-The following will download all the dependencies required, including Docker (which can be skipped) and the `docker-compose.yml`, and then install Scrypted as a service.
+The following will download all the dependencies required, including Docker (which can be optionally skipped) and the `docker-compose.yml`, and then install Scrypted as a service.
+
+First we create a directory for the Scrypted install file:
 
 ```shell
 mkdir -p ~/.scrypted
-curl -s https://raw.githubusercontent.com/koush/scrypted/main/docker/install-scrypted-docker-compose.sh > ~/.scrypted/install-scrypted-docker-compose.sh 
+```
+
+Then we fetch the install file from the Scrypted repo:
+
+```shell
+curl -s https://raw.githubusercontent.com/koush/scrypted/main/docker/install-scrypted-docker-compose.sh > ~/.scrypted/install-scrypted-docker-compose.sh
+```
+
+And finally we run the Scrypted install script:
+
+```shell
 sudo SERVICE_USER=$USER bash ~/.scrypted/install-scrypted-docker-compose.sh
 ```
 
