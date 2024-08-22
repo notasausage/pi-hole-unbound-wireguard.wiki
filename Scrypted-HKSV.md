@@ -30,7 +30,38 @@ There will be a prompt to install Docker, which you'll need to do if your Pi is 
 
 The rest of the setup process will take some time (45 minutes on my Raspberry Pi 4), but you'll be able to see the progress on the console.
 
-![Scrypted Docker Setup](https://github.com/notasausage/pi-hole-unbound-wireguard/raw/new-wiki/screenshots/scrypted-docker-setup.png)
+<img src="https://github.com/notasausage/pi-hole-unbound-wireguard/raw/new-wiki/screenshots/scrypted-docker-setup.png" alt="Scrypted Install Script" width="600">
+
+### Verify Scrypted Docker Container
+
+To ensure that both the `watchtower` and `scrypted` Docker containers were successfully created, run the following command:
+
+```shell
+docker ps -a
+```
+
+Which will display all Docker containers and their status. If neither container is shown (which can happen if there is a timeout during the Scrypted install process), you can retry the install script:
+
+```shell
+sudo SERVICE_USER=$USER bash ~/.scrypted/install-scrypted-docker-compose.sh
+```
+
+You'll be asked to install Docker again, which you can skip, and will then download and setup the `watchtower` and `scrypted` containers again.
+
+### Helpful Docker Commands
+
+Though you shouldn't need to, Docker includes several commands to handle itself and its containers. To restart your Scrypted container for any reason, just run:
+
+```shell
+docker restart scrypted
+```
+
+You can also use the `stop` and `start` parameters if necessary. To update Docker and force a refresh of the system, run:
+
+```shell
+docker compose pull
+docker compose up -d
+```
 
 ## Completing Setup Using the Web Interface
 
